@@ -2,144 +2,161 @@
 
 import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
+import { ArrowRight, FileDown, Sparkles, Terminal } from "lucide-react";
 
-const NeuralNetCanvas3D = dynamic(
-  () => import("@/components/canvas/FloatingShapes").then((m) => ({ default: m.NeuralNetCanvas3D })),
-  { ssr: false }
+const NeuralCore3D = dynamic(
+  () => import("@/components/canvas/NeuralCore3D"),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="w-full h-[470px] md:h-[530px] rounded-3xl border border-slate-200 bg-white/80 flex items-center justify-center shadow-sm">
+        <div className="flex flex-col items-center gap-3 text-slate-500">
+          <div className="w-10 h-10 rounded-full border-2 border-sky-600/25 border-t-sky-600 animate-spin" />
+          <span className="text-xs font-mono tracking-wider uppercase">
+            Initializing 3D Neural Core...
+          </span>
+        </div>
+      </div>
+    ),
+  }
 );
+
+const highlights = [
+  { value: "0.9616", label: "Skill F1 Benchmark", accent: "text-sky-600" },
+  { value: "0.9503", label: "Hybrid RAG MRR@10", accent: "text-emerald-600" },
+  { value: "<500ms", label: "NLI Guardrail Overhead", accent: "text-indigo-600" },
+  { value: "400+", label: "Students Mentored", accent: "text-violet-600" },
+];
 
 export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center overflow-hidden bg-gradient-to-br from-[#F8F7F4] via-[#F3F0EB] to-[#EDE9E0]"
+      className="relative min-h-screen flex items-center overflow-hidden bg-neural-grid pt-28 pb-16"
     >
-      {/* Subtle ambient light spots */}
-      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#B8860B]/5 rounded-full blur-[120px] -z-10 morph-blob" />
-      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-slate-300/30 rounded-full blur-[100px] -z-10 morph-blob" />
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_left,_rgba(184,134,11,0.04)_0%,_transparent_60%)]" />
+      {/* Rich daylight radial aurora lighting */}
+      <div className="absolute -top-24 right-0 w-[620px] h-[620px] bg-sky-200/45 rounded-full blur-[140px] -z-10 pointer-events-none" />
+      <div className="absolute bottom-0 -left-24 w-[500px] h-[500px] bg-indigo-200/40 rounded-full blur-[130px] -z-10 pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 gap-12 items-center pt-28 pb-16">
-        {/* Text Side */}
-        <div>
-          {/* Gold accent bar */}
+      <div className="max-w-7xl w-full mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        {/* Left Copy Column */}
+        <div className="lg:col-span-6">
+          {/* Status + Role Pill */}
           <motion.div
-            className="flex items-center gap-4 mb-6"
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6 }}
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/90 border border-sky-200 mb-7 shadow-[0_6px_24px_rgba(2,132,199,0.1)]"
           >
-            <span className="block w-1 h-16 bg-[#B8860B] rounded-full" />
-            <span className="text-xs tracking-[0.35em] uppercase text-[#B8860B] font-semibold">
-              Machine Learning Engineer
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+            </span>
+            <span className="text-xs font-mono tracking-widest uppercase text-sky-700 font-semibold">
+              AI/ML Engineer
+            </span>
+            <span className="text-slate-300">·</span>
+            <span className="text-[11px] text-slate-600 font-medium">
+              Available for Impactful AI Roles
             </span>
           </motion.div>
 
+          {/* Headline */}
           <motion.h1
-            className="text-5xl sm:text-6xl md:text-7xl font-extrabold leading-tight tracking-tighter mb-4 text-[#111827]"
-            initial={{ opacity: 0, y: 40 }}
+            initial={{ opacity: 0, y: 26 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.1 }}
+            transition={{ duration: 0.65, delay: 0.08 }}
+            className="text-4xl sm:text-5xl xl:text-6xl font-extrabold leading-[1.08] tracking-tight text-slate-900 mb-5"
           >
             Hi, I&apos;m{" "}
-            <span
-              style={{
-                background: "linear-gradient(135deg, #B8860B 0%, #D4A017 40%, #8B6914 100%)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-                backgroundClip: "text",
-              }}
-            >
-              Aniket
+            <span className="text-gradient-neural">Aniket Tayade</span>.
+            <span className="block mt-2 text-2xl sm:text-3xl xl:text-4xl font-bold text-slate-700">
+              Engineering Agentic AI, Hybrid RAG &amp; Evaluated ML Systems.
             </span>
           </motion.h1>
 
+          {/* Summary */}
           <motion.p
-            className="text-xl sm:text-2xl font-light text-[#6B7280] mb-8"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.25 }}
-          >
-            I build Intelligent Machines
-          </motion.p>
-
-          <motion.p
-            className="text-base text-[#9CA3AF] max-w-md leading-relaxed mb-10"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.35 }}
+            transition={{ duration: 0.65, delay: 0.18 }}
+            className="text-base sm:text-lg text-slate-600 max-w-xl leading-relaxed mb-8"
           >
-            Machine Learning Engineer specializing in scalable ML systems,
-            LLM-powered applications, and transforming raw data into intelligent solutions.
+            AI/ML Engineer designing production-grade multi-agent workflows
+            with <span className="text-slate-900 font-semibold">LangGraph &amp; MCP</span>,
+            evaluation-driven <span className="text-slate-900 font-semibold">Hybrid RAG</span>{" "}
+            pipelines, real-time <span className="text-slate-900 font-semibold">NLI guardrails</span>,
+            and privacy-first federated models.
           </motion.p>
 
+          {/* CTAs */}
           <motion.div
-            className="flex gap-4 flex-wrap"
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.45 }}
+            transition={{ duration: 0.6, delay: 0.28 }}
+            className="flex flex-wrap items-center gap-3.5 mb-10"
           >
             <a
-              href="#work"
-              className="px-7 py-3 rounded-xl bg-[#B8860B] text-white font-semibold text-sm tracking-wide hover:bg-[#9A7009] transition-colors duration-300 shadow-md shadow-[#B8860B]/25"
+              href="#projects"
+              className="group inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-sky-600 via-sky-500 to-indigo-600 text-white font-bold text-sm tracking-wide hover:brightness-110 transition-all shadow-[0_12px_30px_-8px_rgba(2,132,199,0.45)]"
             >
-              View Work
+              <Sparkles size={16} />
+              Explore AI Projects
+              <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
             </a>
+
             <a
               href="#contact"
-              className="px-7 py-3 rounded-xl border-2 border-[#E5E7EB] text-[#374151] font-semibold text-sm tracking-wide hover:border-[#B8860B] hover:text-[#B8860B] transition-all duration-300 bg-white"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl border border-slate-200 bg-white text-slate-800 font-semibold text-sm hover:border-sky-400 hover:text-sky-700 shadow-sm transition-all"
             >
+              <Terminal size={15} className="text-sky-600" />
               Contact Me
+            </a>
+
+            <a
+              href="/Aniket_Tayade_AI_ML_Engineer_Resume.pdf"
+              target="_blank"
+              download
+              className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl border border-slate-200 bg-slate-100/80 text-slate-700 font-medium text-sm hover:border-emerald-400 hover:text-emerald-700 hover:bg-emerald-50/70 transition-all"
+            >
+              <FileDown size={15} />
+              Resume
             </a>
           </motion.div>
 
-          {/* Stats row */}
+          {/* Telemetry Benchmarks Strip */}
           <motion.div
-            className="flex gap-8 mt-12"
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.6 }}
+            transition={{ duration: 0.65, delay: 0.38 }}
+            className="grid grid-cols-2 sm:grid-cols-4 gap-3"
           >
-            {[
-              { num: "400+", label: "Students Taught" },
-              { num: "6+", label: "ML Projects" },
-              { num: "3+", label: "Years Experience" },
-            ].map((stat) => (
-              <div key={stat.label}>
-                <p className="text-2xl font-extrabold text-[#B8860B]">{stat.num}</p>
-                <p className="text-xs text-[#9CA3AF] tracking-wide">{stat.label}</p>
+            {highlights.map((item) => (
+              <div
+                key={item.label}
+                className="rounded-2xl p-3.5 bg-white/85 border border-slate-200/90 backdrop-blur-md shadow-sm"
+              >
+                <p className={`text-xl font-extrabold font-mono ${item.accent}`}>
+                  {item.value}
+                </p>
+                <p className="text-[11px] text-slate-600 mt-0.5 leading-tight">
+                  {item.label}
+                </p>
               </div>
             ))}
           </motion.div>
         </div>
 
-        {/* Neural Network 3D Canvas */}
+        {/* Right Interactive 3D Viewport */}
         <motion.div
-          className="h-[460px] w-full"
-          initial={{ opacity: 0, scale: 0.85 }}
+          initial={{ opacity: 0, scale: 0.94 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.2, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.9, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          className="lg:col-span-6"
         >
-          <NeuralNetCanvas3D />
+          <NeuralCore3D />
         </motion.div>
       </div>
-
-      {/* Scroll Hint */}
-      <motion.div
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.4, duration: 0.8 }}
-      >
-        <span className="text-[10px] uppercase tracking-[0.25em] text-[#9CA3AF]">Scroll</span>
-        <div className="w-5 h-8 rounded-full border-2 border-[#D1D5DB] flex items-start justify-center p-1">
-          <motion.div
-            className="w-1 h-2 bg-[#B8860B] rounded-full"
-            animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-          />
-        </div>
-      </motion.div>
     </section>
   );
 }

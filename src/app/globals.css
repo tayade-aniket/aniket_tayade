@@ -1,22 +1,27 @@
 @import "tailwindcss";
 
 :root {
-  --background: #F8F7F4;
-  --foreground: #111827;
-  --muted: #6B7280;
-  --subtle: #9CA3AF;
-  --gold: #B8860B;
-  --gold-light: #F5EDD0;
-  --border: #E5E7EB;
-  --card: #FFFFFF;
-  --card-hover: #F3F4F6;
+  --background: #f8fafc;
+  --surface: #ffffff;
+  --surface-elevated: #f1f5f9;
+  --foreground: #0f172a;
+  --muted: #475569;
+  --subtle: #64748b;
+  --cyan: #0891b2;
+  --indigo: #4f46e5;
+  --violet: #7c3aed;
+  --emerald: #059669;
+  --amber: #d97706;
+  --border: rgba(15, 23, 42, 0.1);
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
   --color-foreground: var(--foreground);
-  --color-gold: var(--gold);
-  --color-gold-light: var(--gold-light);
+  --color-cyan: var(--cyan);
+  --color-indigo: var(--indigo);
+  --color-emerald: var(--emerald);
   --color-border: var(--border);
   --color-muted: var(--muted);
   --color-subtle: var(--subtle);
@@ -24,90 +29,117 @@
   --font-mono: var(--font-geist-mono);
 }
 
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans), sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
   overflow-x: hidden;
-  scroll-behavior: smooth;
+}
+
+/* Subtle architectural engineering grid background */
+.bg-neural-grid {
+  background-image:
+    linear-gradient(to right, rgba(14, 165, 233, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(14, 165, 233, 0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-dot-matrix {
+  background-image: radial-gradient(rgba(15, 23, 42, 0.12) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
 @layer utilities {
-  /* Light card surface — replaces dark glassmorphism */
-  .card {
-    background: #ffffff;
-    border: 1px solid var(--border);
-    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(15, 23, 42, 0.09);
+    box-shadow:
+      0 14px 36px -14px rgba(15, 23, 42, 0.09),
+      0 2px 6px -1px rgba(15, 23, 42, 0.04);
   }
 
-  /* Slightly elevated card for hover states */
-  .card-elevated {
-    background: #ffffff;
-    border: 1px solid var(--border);
-    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.10);
+  .glass-card-hover {
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
   }
 
-  /* Keep .glass as alias for backward compat on any canvas wrappers */
-  .glass {
-    background: rgba(255, 255, 255, 0.03);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  .glass-card-hover:hover {
+    border-color: rgba(2, 132, 199, 0.35);
+    box-shadow:
+      0 22px 48px -15px rgba(2, 132, 199, 0.14),
+      0 4px 12px -2px rgba(79, 70, 229, 0.08);
   }
 
-  /* Gold-to-dark gradient text — fully visible on light background, no white */
-  .text-gradient {
-    background: linear-gradient(135deg, #B8860B 0%, #D4A017 40%, #8B6914 100%);
+  .text-gradient-neural {
+    background: linear-gradient(135deg, #0284c7 0%, #4f46e5 52%, #059669 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 
-  /* Warm section variant backgrounds */
-  .section-warm {
-    background: linear-gradient(180deg, #F8F7F4 0%, #F3F0EB 100%);
+  .text-gradient-warm {
+    background: linear-gradient(135deg, #0f172a 0%, #0284c7 55%, #7c3aed 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
 
-  .section-pure {
-    background: #ffffff;
-  }
-
-  /* Morphing organic blob */
   .morph-blob {
     border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
-    animation: morphAnimation 20s ease-in-out infinite alternate;
+    animation: morphAnimation 22s ease-in-out infinite alternate;
   }
 }
 
-/* Morph animation keyframes */
 @keyframes morphAnimation {
   0% {
     border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
     transform: scale(1) rotate(0deg);
   }
-  33% {
+  50% {
     border-radius: 40% 60% 70% 30% / 40% 40% 60% 60%;
-    transform: scale(1.05) rotate(60deg);
-  }
-  66% {
-    border-radius: 70% 30% 50% 50% / 30% 60% 40% 70%;
-    transform: scale(0.95) rotate(120deg);
+    transform: scale(1.06) rotate(90deg);
   }
   100% {
     border-radius: 50% 60% 30% 60% / 60% 40% 70% 30%;
-    transform: scale(1.04) rotate(180deg);
+    transform: scale(0.98) rotate(180deg);
   }
 }
 
-/* Pulsing glow for neural network nodes */
-@keyframes nodePulse {
-  0%, 100% { opacity: 0.6; }
-  50% { opacity: 1; }
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
 }
 
-/* Scroll indicator animation */
-@keyframes scrollBounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(8px); }
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(2, 132, 199, 0.55);
 }

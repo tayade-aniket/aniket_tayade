@@ -14,8 +14,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Aniket Tayade | Machine Learning Engineer",
-  description: "Portfolio of Aniket Tayade, Machine Learning Engineer",
+  title: "Aniket Tayade | AI/ML Engineer",
+  description:
+    "Portfolio of Aniket Tayade — AI/ML Engineer specializing in agentic LangGraph workflows, evaluation-driven hybrid RAG, LLM guardrails, and production ML systems.",
 };
 
 export default function RootLayout({
@@ -28,7 +29,7 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col relative overflow-x-hidden bg-[#F8F7F4] text-[#111827] selection:bg-[#F5EDD0] selection:text-[#B8860B]">
+      <body className="min-h-full flex flex-col relative overflow-x-hidden bg-[#F8FAFC] text-[#0F172A] selection:bg-sky-500/15 selection:text-sky-700">
         <Navbar />
         {children}
       </body>

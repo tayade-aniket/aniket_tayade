@@ -1,145 +1,243 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
+import { BrainCircuit, Cpu, Database, ShieldAlert, Server, Sparkles, type LucideIcon } from "lucide-react";
 
-const skillCategories = [
+interface SkillItem {
+  name: string;
+  level: number;
+  tag: string;
+}
+
+interface SkillDomain {
+  id: string;
+  title: string;
+  subtitle: string;
+  icon: LucideIcon;
+  accent: string;
+  barClass: string;
+  badgeClass: string;
+  skills: SkillItem[];
+}
+
+const domains: SkillDomain[] = [
   {
-    title: "AI / ML",
-    color: "#B8860B",
-    bg: "#FEF9EC",
+    id: "agentic",
+    title: "Agentic AI & LLMs",
+    subtitle: "Stateful multi-agent graphs, tool servers & multi-provider routing",
+    icon: BrainCircuit,
+    accent: "text-sky-600",
+    barClass: "from-sky-500 to-blue-600",
+    badgeClass: "bg-sky-50 text-sky-700 border-sky-200",
     skills: [
-      { name: "PyTorch", level: 90 },
-      { name: "TensorFlow", level: 85 },
-      { name: "Scikit-Learn", level: 92 },
-      { name: "Hugging Face", level: 88 },
-      { name: "LangChain", level: 85 },
-      { name: "OpenAI API", level: 90 },
+      { name: "LangGraph & Stateful Workflows", level: 94, tag: "13-Node Agents" },
+      { name: "Model Context Protocol (MCP)", level: 92, tag: "Tool Servers" },
+      { name: "Multi-Provider LLM Routing", level: 90, tag: "9 Providers / Bedrock" },
+      { name: "LangChain & Structured Outputs", level: 90, tag: "Deterministic" },
+      { name: "Human-in-the-Loop (HITL)", level: 88, tag: "Review Workflows" },
     ],
   },
   {
-    title: "Languages",
-    color: "#7C3AED",
-    bg: "#F5F3FF",
+    id: "rag",
+    title: "Hybrid RAG & Vector Search",
+    subtitle: "High-precision retrieval, fusion ranking & semantic reranking",
+    icon: Database,
+    accent: "text-emerald-600",
+    barClass: "from-emerald-500 to-teal-600",
+    badgeClass: "bg-emerald-50 text-emerald-700 border-emerald-200",
     skills: [
-      { name: "Python", level: 95 },
-      { name: "TypeScript", level: 80 },
-      { name: "SQL", level: 88 },
-      { name: "Bash", level: 75 },
+      { name: "Hybrid Search (BM25 + Dense)", level: 95, tag: "MRR@10 0.9503" },
+      { name: "Reciprocal Rank Fusion (RRF)", level: 93, tag: "k=60 Fusion" },
+      { name: "Cross-Encoder Reranking", level: 92, tag: "ms-marco-MiniLM" },
+      { name: "PostgreSQL + pgvector (HNSW)", level: 91, tag: "Vector Indexing" },
+      { name: "SentenceTransformers (BGE / MiniLM)", level: 92, tag: "Embeddings" },
+      { name: "ChromaDB & Semantic Search", level: 89, tag: "HNSW Retrieval" },
     ],
   },
   {
-    title: "MLOps & Cloud",
-    color: "#0284C7",
-    bg: "#EFF6FF",
+    id: "eval",
+    title: "AI Guardrails & Evaluation",
+    subtitle: "Faithfulness, NLI entailment, safety & ablation benchmarking",
+    icon: ShieldAlert,
+    accent: "text-purple-600",
+    barClass: "from-purple-500 to-indigo-600",
+    badgeClass: "bg-purple-50 text-purple-700 border-purple-200",
     skills: [
-      { name: "Git & GitHub", level: 92 },
-      { name: "CI/CD", level: 85 },
-      { name: "Docker", level: 88 },
-      { name: "Streamlit deployment", level: 90 },
-      { name: "FastAPI", level: 88 },
-      { name: "REST APIs", level: 90 },
-      { name: "MLflow", level: 86 },
-      { name: "Airflow", level: 80 },
+      { name: "Hallucination & NLI (DeBERTa-v3)", level: 92, tag: "<500ms Overhead" },
+      { name: "Prompt Injection Defense", level: 91, tag: "XML / Guardrails" },
+      { name: "LLM Evaluation & Ablations", level: 94, tag: "Quality Gates" },
+      { name: "Calibrated Abstention & Citations", level: 93, tag: "100% Precision" },
+      { name: "PII & Compliance (GDPR / MNPI)", level: 88, tag: "Risk Routing" },
     ],
   },
   {
-    title: "Data & Viz",
-    color: "#059669",
-    bg: "#ECFDF5",
+    id: "ml-edge",
+    title: "Deep Learning, Edge & Vision",
+    subtitle: "Model training, federated learning, on-device LoRA & document AI",
+    icon: Cpu,
+    accent: "text-amber-600",
+    barClass: "from-amber-500 to-orange-600",
+    badgeClass: "bg-amber-50 text-amber-700 border-amber-200",
     skills: [
-      { name: "Pandas", level: 95 },
-      { name: "NumPy", level: 93 },
-      { name: "Spark", level: 78 },
-      { name: "Tableau", level: 80 },
-      { name: "Plotly", level: 85 },
+      { name: "PyTorch & Hugging Face", level: 91, tag: "Fine-Tuning" },
+      { name: "Federated Learning (FedAvg / FedProx)", level: 87, tag: "Research" },
+      { name: "On-Device LoRA / ExecuTorch", level: 84, tag: "Edge AI" },
+      { name: "Azure Document Intelligence (OCR)", level: 88, tag: "Multilingual" },
+      { name: "Scikit-Learn, XGBoost & YOLO", level: 90, tag: "Classical + CV" },
+    ],
+  },
+  {
+    id: "mlops",
+    title: "MLOps, Cloud & Full-Stack AI",
+    subtitle: "Production APIs, observability, cloud infra & modern AI UIs",
+    icon: Server,
+    accent: "text-indigo-600",
+    barClass: "from-indigo-500 to-sky-500",
+    badgeClass: "bg-indigo-50 text-indigo-700 border-indigo-200",
+    skills: [
+      { name: "Python, FastAPI & SSE Streaming", level: 95, tag: "Async Backends" },
+      { name: "AWS Bedrock, CDK, Lambda, S3, SQS", level: 86, tag: "Cloud AI" },
+      { name: "Docker, MLflow & Pytest", level: 90, tag: "Reproducibility" },
+      { name: "Prometheus & Grafana", level: 85, tag: "Observability" },
+      { name: "Next.js 15/16, React 19, TypeScript", level: 89, tag: "AI Interfaces" },
+      { name: "PostgreSQL, Drizzle ORM, SQLite, uv", level: 88, tag: "Data Layer" },
     ],
   },
 ];
 
-function SkillBar({
-  name, level, color, delay,
-}: {
-  name: string; level: number; color: string; delay: number;
-}) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, x: -20 }}
-      whileInView={{ opacity: 1, x: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5, delay }}
-      className="mb-4"
-    >
-      <div className="flex justify-between mb-1.5">
-        <span className="text-sm text-[#374151] font-medium">{name}</span>
-        <span className="text-sm font-bold" style={{ color }}>{level}%</span>
-      </div>
-      <div className="w-full h-2 rounded-full bg-[#F3F4F6]">
-        <motion.div
-          className="h-2 rounded-full"
-          style={{ background: `linear-gradient(90deg, ${color}88 0%, ${color} 100%)` }}
-          initial={{ width: 0 }}
-          whileInView={{ width: `${level}%` }}
-          viewport={{ once: true }}
-          transition={{ duration: 1, delay: delay + 0.2, ease: "easeOut" }}
-        />
-      </div>
-    </motion.div>
-  );
-}
-
 export default function Skills() {
-  return (
-    <section id="skills" className="relative py-24 overflow-hidden bg-white">
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,_rgba(124,58,237,0.03)_0%,_transparent_60%)]" />
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-xs tracking-[0.3em] uppercase text-[#B8860B] font-semibold mb-2"
-        >
-          What I Know
-        </motion.p>
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.1 }}
-          className="text-5xl md:text-6xl font-extrabold mb-16 tracking-tight text-[#111827]"
-        >
-          Skills &amp; Technologies.
-        </motion.h2>
+  const [selectedDomain, setSelectedDomain] = useState<string>("all");
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {skillCategories.map((cat, ci) => (
+  const visibleDomains =
+    selectedDomain === "all"
+      ? domains
+      : domains.filter((d) => d.id === selectedDomain);
+
+  return (
+    <section id="skills" className="relative py-24 overflow-hidden bg-dot-matrix">
+      <div className="max-w-7xl mx-auto px-6 md:px-12">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div>
             <motion.div
-              key={cat.title}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: ci * 0.1 }}
-              className="rounded-2xl p-6 border border-[#E5E7EB] bg-white"
-              style={{ boxShadow: "0 4px 24px rgba(0,0,0,0.05)" }}
+              className="inline-flex items-center gap-2 text-xs font-mono tracking-[0.25em] uppercase text-emerald-600 font-semibold mb-3"
             >
-              {/* Category header with tinted icon bar */}
-              <div
-                className="w-full h-1 rounded-full mb-4"
-                style={{ background: cat.color }}
-              />
-              <h3 className="text-sm font-bold mb-5 uppercase tracking-wider" style={{ color: cat.color }}>
-                {cat.title}
-              </h3>
-              {cat.skills.map((skill, si) => (
-                <SkillBar
-                  key={skill.name}
-                  name={skill.name}
-                  level={skill.level}
-                  color={cat.color}
-                  delay={ci * 0.1 + si * 0.05}
-                />
-              ))}
+              <Sparkles size={14} />
+              <span>2027 AI/ML Engineering Stack</span>
             </motion.div>
-          ))}
+
+            <motion.h2
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.08 }}
+              className="text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900"
+            >
+              Skills &amp; <span className="text-gradient-neural">Technologies.</span>
+            </motion.h2>
+          </div>
+
+          {/* Domain Filter Tabs */}
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => setSelectedDomain("all")}
+              className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                selectedDomain === "all"
+                  ? "bg-gradient-to-r from-sky-600 to-emerald-600 text-white shadow-sm"
+                  : "bg-white text-slate-600 border border-slate-200 hover:text-slate-900 hover:border-sky-300 shadow-2xs"
+              }`}
+            >
+              All Domains
+            </button>
+            {domains.map((d) => (
+              <button
+                key={d.id}
+                type="button"
+                onClick={() => setSelectedDomain(d.id)}
+                className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                  selectedDomain === d.id
+                    ? "bg-gradient-to-r from-sky-600 to-emerald-600 text-white shadow-sm"
+                    : "bg-white text-slate-600 border border-slate-200 hover:text-slate-900 hover:border-sky-300 shadow-2xs"
+                }`}
+              >
+                {d.title}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Bento Domain Grid */}
+        <div
+          className={`grid grid-cols-1 gap-6 ${
+            visibleDomains.length === 1
+              ? "lg:grid-cols-1 max-w-3xl"
+              : "md:grid-cols-2 lg:grid-cols-3"
+          }`}
+        >
+          {visibleDomains.map((domain, di) => {
+            const Icon = domain.icon;
+            return (
+              <motion.div
+                key={domain.id}
+                layout
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.45, delay: di * 0.06 }}
+                className="rounded-3xl glass-panel glass-card-hover p-6 flex flex-col gap-5"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-center shrink-0">
+                      <Icon size={20} className={domain.accent} />
+                    </div>
+                    <div>
+                      <h3 className="text-base font-bold text-slate-900">
+                        {domain.title}
+                      </h3>
+                      <p className="text-xs text-slate-500 leading-snug mt-0.5">
+                        {domain.subtitle}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-3.5">
+                  {domain.skills.map((skill, si) => (
+                    <div key={skill.name}>
+                      <div className="flex items-center justify-between gap-2 mb-1.5">
+                        <span className="text-xs sm:text-sm font-medium text-slate-800">
+                          {skill.name}
+                        </span>
+                        <span
+                          className={`text-[10px] font-mono px-2 py-0.5 rounded-md border shrink-0 font-semibold ${domain.badgeClass}`}
+                        >
+                          {skill.tag}
+                        </span>
+                      </div>
+                      <div className="w-full h-1.5 rounded-full bg-slate-200/80 overflow-hidden">
+                        <motion.div
+                          initial={{ width: 0 }}
+                          whileInView={{ width: `${skill.level}%` }}
+                          viewport={{ once: true }}
+                          transition={{
+                            duration: 0.85,
+                            delay: di * 0.05 + si * 0.04,
+                            ease: "easeOut",
+                          }}
+                          className={`h-full rounded-full bg-gradient-to-r ${domain.barClass}`}
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>

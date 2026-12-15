@@ -1,32 +1,32 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { motion, useSpring, useMotionValue } from "framer-motion";
+import { useEffect } from "react";
+import { motion, useMotionTemplate, useMotionValue, useSpring } from "framer-motion";
 
 export default function MouseGlow() {
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
+  const mouseX = useMotionValue(-1000);
+  const mouseY = useMotionValue(-1000);
 
-  // Smooth out the mouse movement
-  const springX = useSpring(mouseX, { stiffness: 100, damping: 30 });
-  const springY = useSpring(mouseY, { stiffness: 100, damping: 30 });
+  const springX = useSpring(mouseX, { stiffness: 120, damping: 28 });
+  const springY = useSpring(mouseY, { stiffness: 120, damping: 28 });
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
-      mouseX.set(e.clientX - 250); // Offset by half the width/height
-      mouseY.set(e.clientY - 250);
+      mouseX.set(e.clientX);
+      mouseY.set(e.clientY);
     };
 
-    window.addEventListener("mousemove", handleMouseMove);
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
     return () => window.removeEventListener("mousemove", handleMouseMove);
   }, [mouseX, mouseY]);
 
+  const background = useMotionTemplate`radial-gradient(560px circle at ${springX}px ${springY}px, rgba(14, 165, 233, 0.08), rgba(79, 70, 229, 0.04) 40%, transparent 75%)`;
+
   return (
     <motion.div
-      className="pointer-events-none fixed inset-0 z-30 transition-opacity duration-300"
-      style={{
-        background: `radial-gradient(500px circle at ${springX.get() + 250}px ${springY.get() + 250}px, rgba(207,181,132,0.06), transparent 80%)`,
-      }}
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 z-30"
+      style={{ background }}
     />
   );
 }
