@@ -9,6 +9,8 @@ import {
   Code2,
   Copy,
   Mail,
+  MapPin,
+  Phone,
   Send,
   Sparkles,
 } from "lucide-react";
@@ -38,6 +40,12 @@ const socials = [
     label: "Email",
     sub: "tayadeanni@gmail.com",
     href: "mailto:tayadeanni@gmail.com",
+  },
+  {
+    icon: Phone,
+    label: "Phone",
+    sub: "+91-8408893028",
+    href: "tel:+918408893028",
   },
 ];
 
@@ -255,6 +263,21 @@ export default function Contact() {
                   </>
                 )}
               </button>
+            </div>
+
+            {/* Location & Availability Card */}
+            <div className="rounded-2xl glass-panel px-5 py-3.5 flex items-center gap-3 border border-emerald-200/80">
+              <div className="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center shrink-0">
+                <MapPin size={16} className="text-emerald-600" />
+              </div>
+              <div>
+                <p className="text-[11px] font-mono uppercase tracking-wider text-emerald-700 font-semibold">
+                  Location &amp; Availability
+                </p>
+                <p className="text-xs font-semibold text-slate-800">
+                  Pune, India · Open to Remote &amp; Relocation
+                </p>
+              </div>
             </div>
 
             {socials.map((s) => (

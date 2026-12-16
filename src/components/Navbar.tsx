@@ -10,6 +10,7 @@ const navItems = [
   { label: "Projects", href: "#projects", id: "projects" },
   { label: "Skills", href: "#skills", id: "skills" },
   { label: "Experience", href: "#work", id: "work" },
+  { label: "Credentials", href: "#credentials", id: "credentials" },
   { label: "Contact", href: "#contact", id: "contact" },
 ];
 
@@ -20,8 +21,9 @@ const quickCommands = [
   { label: "Jump to AI Hallucination Guardrails", href: "#projects", tag: "Project #4" },
   { label: "Jump to Niva (Federated Learning)", href: "#projects", tag: "Project #5" },
   { label: "Jump to Invoice Review (Azure OCR)", href: "#projects", tag: "Project #6" },
-  { label: "Explore 2027 AI/ML Tech Stack", href: "#skills", tag: "Skills" },
+  { label: "Explore AI/ML Engineering Tech Stack", href: "#skills", tag: "Skills" },
   { label: "View Career Timeline", href: "#work", tag: "Experience" },
+  { label: "Education, IJARPR Publications & Certs", href: "#credentials", tag: "Credentials" },
   { label: "Download Resume (PDF)", href: "/Aniket_Tayade_AI_ML_Engineer_Resume.pdf", tag: "PDF", external: true },
   { label: "Send a Message", href: "#contact", tag: "Contact" },
 ];

@@ -21,11 +21,19 @@ interface SkillDomain {
   skills: SkillItem[];
 }
 
+const coreLanguages = [
+  { name: "Python", note: "Primary · AI/ML & APIs" },
+  { name: "TypeScript", note: "Next.js & Full-Stack" },
+  { name: "SQL", note: "ETL, RBAC & pgvector" },
+  { name: "JavaScript", note: "Web & Node.js" },
+  { name: "Bash", note: "Automation & CI/CD" },
+];
+
 const domains: SkillDomain[] = [
   {
     id: "agentic",
     title: "Agentic AI & LLMs",
-    subtitle: "Stateful multi-agent graphs, tool servers & multi-provider routing",
+    subtitle: "Stateful multi-agent graphs, MCP servers, Bedrock & PEFT fine-tuning",
     icon: BrainCircuit,
     accent: "text-sky-600",
     barClass: "from-sky-500 to-blue-600",
@@ -33,9 +41,9 @@ const domains: SkillDomain[] = [
     skills: [
       { name: "LangGraph & Stateful Workflows", level: 94, tag: "13-Node Agents" },
       { name: "Model Context Protocol (MCP)", level: 92, tag: "Tool Servers" },
-      { name: "Multi-Provider LLM Routing", level: 90, tag: "9 Providers / Bedrock" },
-      { name: "LangChain & Structured Outputs", level: 90, tag: "Deterministic" },
-      { name: "Human-in-the-Loop (HITL)", level: 88, tag: "Review Workflows" },
+      { name: "AWS Bedrock (Claude 3 / Titan) & Routing", level: 90, tag: "9 Providers" },
+      { name: "LangChain & Prompt Defense", level: 91, tag: "XML Guarded" },
+      { name: "QLoRA / PEFT Fine-Tuning", level: 88, tag: "Personalization" },
     ],
   },
   {
@@ -73,35 +81,35 @@ const domains: SkillDomain[] = [
   },
   {
     id: "ml-edge",
-    title: "Deep Learning, Edge & Vision",
-    subtitle: "Model training, federated learning, on-device LoRA & document AI",
+    title: "ML, Edge & Vision",
+    subtitle: "Model training, federated learning, on-device LoRA, ONNX & CV",
     icon: Cpu,
     accent: "text-amber-600",
     barClass: "from-amber-500 to-orange-600",
     badgeClass: "bg-amber-50 text-amber-700 border-amber-200",
     skills: [
       { name: "PyTorch & Hugging Face", level: 91, tag: "Fine-Tuning" },
-      { name: "Federated Learning (FedAvg / FedProx)", level: 87, tag: "Research" },
-      { name: "On-Device LoRA / ExecuTorch", level: 84, tag: "Edge AI" },
-      { name: "Azure Document Intelligence (OCR)", level: 88, tag: "Multilingual" },
-      { name: "Scikit-Learn, XGBoost & YOLO", level: 90, tag: "Classical + CV" },
+      { name: "Federated Learning (FedAvg / FedProx)", level: 87, tag: "IJARPR 2026" },
+      { name: "ExecuTorch LoRA & ONNX Runtime", level: 85, tag: "Edge AI" },
+      { name: "YOLO, OpenCV & Azure OCR", level: 89, tag: "Computer Vision" },
+      { name: "Scikit-Learn & XGBoost", level: 90, tag: "Classical ML" },
     ],
   },
   {
     id: "mlops",
-    title: "MLOps, Cloud & Full-Stack AI",
+    title: "Backend, Cloud & MLOps",
     subtitle: "Production APIs, observability, cloud infra & modern AI UIs",
     icon: Server,
     accent: "text-indigo-600",
     barClass: "from-indigo-500 to-sky-500",
     badgeClass: "bg-indigo-50 text-indigo-700 border-indigo-200",
     skills: [
-      { name: "Python, FastAPI & SSE Streaming", level: 95, tag: "Async Backends" },
-      { name: "AWS Bedrock, CDK, Lambda, S3, SQS", level: 86, tag: "Cloud AI" },
-      { name: "Docker, MLflow & Pytest", level: 90, tag: "Reproducibility" },
+      { name: "FastAPI (SSE) & Async APIs", level: 95, tag: "Streaming" },
+      { name: "AWS (CDK, Lambda, S3, SQS)", level: 86, tag: "Cloud Infra" },
+      { name: "Docker, MLflow, Pytest & CI/CD", level: 90, tag: "uv · GitHub Actions" },
       { name: "Prometheus & Grafana", level: 85, tag: "Observability" },
       { name: "Next.js 15/16, React 19, TypeScript", level: 89, tag: "AI Interfaces" },
-      { name: "PostgreSQL, Drizzle ORM, SQLite, uv", level: 88, tag: "Data Layer" },
+      { name: "PostgreSQL, Drizzle ORM & Power BI", level: 88, tag: "Data & BI" },
     ],
   },
 ];
@@ -126,7 +134,7 @@ export default function Skills() {
               className="inline-flex items-center gap-2 text-xs font-mono tracking-[0.25em] uppercase text-emerald-600 font-semibold mb-3"
             >
               <Sparkles size={14} />
-              <span>2027 AI/ML Engineering Stack</span>
+              <span>AI/ML Engineering Stack</span>
             </motion.div>
 
             <motion.h2
@@ -169,6 +177,33 @@ export default function Skills() {
             ))}
           </div>
         </div>
+
+        {/* Core Languages Bar */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="mb-8 rounded-2xl glass-panel p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4"
+        >
+          <span className="text-xs font-mono uppercase tracking-wider text-slate-500 font-semibold">
+            Core Languages
+          </span>
+          <div className="flex flex-wrap gap-2.5">
+            {coreLanguages.map((lang) => (
+              <div
+                key={lang.name}
+                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200/90"
+              >
+                <span className="text-xs font-bold text-slate-900">
+                  {lang.name}
+                </span>
+                <span className="text-[10px] font-mono text-slate-500">
+                  {lang.note}
+                </span>
+              </div>
+            ))}
+          </div>
+        </motion.div>
 
         {/* Bento Domain Grid */}
         <div

@@ -97,7 +97,7 @@ const projects: ProjectItem[] = [
     category: "agentic-rag",
     categoryLabel: "Agentic & RAG",
     title: "Enterprise RAG & AI Knowledge Assistant",
-    benchmark: "+21.7% MRR@10 · 100% Citation & Abstention",
+    benchmark: "+21.7% MRR@10 · +16.6% Recall@5 · 100% Citation",
     description:
       "Engineered a multi-tenant enterprise knowledge assistant powered by FastAPI, Next.js 15, PostgreSQL/pgvector, and AWS (Bedrock Claude 3/Titan, S3, SQS, Lambda, CDK). Implemented hybrid dense-sparse retrieval with Reciprocal Rank Fusion, Cross-Encoder reranking, SQL row-level RBAC isolation, XML-bounded prompt-injection defenses, and automated citation validation. Improved MRR@10 by 21.7% and Recall@5 by 16.6% over dense baselines while achieving 100% citation precision and 100% abstention accuracy.",
     skills: [

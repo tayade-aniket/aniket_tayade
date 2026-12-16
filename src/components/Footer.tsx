@@ -38,6 +38,7 @@ export default function Footer() {
             { label: "Projects", href: "#projects" },
             { label: "Skills", href: "#skills" },
             { label: "Experience", href: "#work" },
+            { label: "Credentials", href: "#credentials" },
             { label: "Contact", href: "#contact" },
           ].map((item) => (
             <li key={item.label}>

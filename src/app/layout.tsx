@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Aniket Tayade | AI/ML Engineer",
   description:
-    "Portfolio of Aniket Tayade — AI/ML Engineer specializing in agentic LangGraph workflows, evaluation-driven hybrid RAG, LLM guardrails, and production ML systems.",
+    "Portfolio of Aniket Tayade — AI/ML Engineer in Pune, India specializing in LangGraph & MCP agentic workflows, evaluation-driven Hybrid RAG, DeBERTa-v3 NLI guardrails, and federated QLoRA personalization.",
 };
 
 export default function RootLayout({

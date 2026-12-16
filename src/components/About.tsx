@@ -93,8 +93,9 @@ export default function About() {
             <p className="text-slate-700 text-base sm:text-lg leading-relaxed">
               I&apos;m an <span className="text-slate-900 font-semibold">AI/ML Engineer</span>{" "}
               who turns ambiguous problems and messy datasets into measurable,
-              production-ready intelligence. Starting from front-end engineering,
-              mentoring 400+ Python developers, and shipping computer vision models,
+              production-ready intelligence. Starting from front-end web instruction
+              and teaching Python &amp; FastAPI backend engineering, to shipping
+              scalable ETL pipelines and PyTorch computer vision models in industry,
               my focus today is squarely on{" "}
               <span className="text-sky-700 font-semibold">
                 agentic workflows, evaluation-driven RAG, and trustworthy LLM systems
@@ -102,6 +103,9 @@ export default function About() {
             </p>
 
             <p className="text-slate-600 text-base leading-relaxed">
+              Currently pursuing an{" "}
+              <span className="text-slate-800 font-medium">M.Sc. in Computer Science</span>{" "}
+              (9.07 CGPA) alongside publishing peer-reviewed research in IJARPR,
               I don&apos;t believe in demo-only AI wrappers. Every system I build is
               instrumented from day one—benchmarking retrieval ablations with MRR@10
               and Recall@5, verifying factual entailment with NLI models, enforcing
@@ -152,7 +156,7 @@ export default function About() {
                 Engineering Blueprint
               </span>
               <span className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold">
-                AI/ML Stack · 2027
+                AI/ML Production Stack
               </span>
             </div>
 

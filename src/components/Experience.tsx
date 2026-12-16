@@ -5,48 +5,46 @@ import { Briefcase, Code2, Cpu, GraduationCap } from "lucide-react";
 
 const experiences = [
   {
-    title: "Jr. Data Scientist",
+    title: "Junior Data Scientist Intern",
     company: "NextHike IT Solutions",
-    date: "2025 – 2026",
+    location: "Remote",
+    date: "Feb 2025 – Feb 2026",
     icon: Cpu,
     accent: "text-sky-600",
     glow: "border-sky-200",
-    tags: ["PyTorch", "Computer Vision", "MLflow", "Docker", "Model Optimization"],
+    tags: ["PyTorch", "Computer Vision", "SQL & ETL", "MLflow", "Docker", "Power BI"],
     points: [
-      "Developed computer vision models for object detection and image segmentation using PyTorch.",
-      "Built reproducible MLOps workflows using MLflow and Docker for experiment tracking and model versioning.",
-      "Optimized model training workflows and pipeline efficiency via preprocessing and systematic hyperparameter tuning.",
-      "Collaborated with product teams to translate business requirements into measurable, data-driven ML solutions.",
+      "Developed and validated supervised ML and PyTorch computer vision models (object detection & image segmentation), optimizing training pipelines via preprocessing and hyperparameter tuning.",
+      "Engineered scalable ETL pipelines and optimized SQL queries across production datasets, cutting data processing latency by 40% while improving ML training readiness.",
+      "Built reproducible MLOps tracking and containerized workflows with MLflow and Docker, and delivered Python/Power BI reporting improving stakeholder reporting efficiency by 35%.",
     ],
   },
   {
     title: "Python Instructor",
     company: "Vision Computer Academy",
-    date: "2023 – 2025",
+    location: "Pune, India",
+    date: "Apr 2023 – Jan 2025",
     icon: GraduationCap,
     accent: "text-emerald-600",
     glow: "border-emerald-200",
-    tags: ["Python", "FastAPI", "Django", "Git", "CI/CD"],
+    tags: ["Python", "SQL", "OOP & DSA", "FastAPI", "Git", "GitHub Actions"],
     points: [
-      "Delivered structured training in Python programming and backend development to 400+ students from fundamentals to production patterns.",
-      "Built and demonstrated RESTful APIs using Django and FastAPI as hands-on engineering modules.",
-      "Mentored developers on Git version control, debugging, clean architecture, and code optimization.",
-      "Introduced practical CI/CD automation workflows using GitHub Actions and Jenkins.",
+      "Instructed students in Python, SQL, OOP, and data structures through project-based backend curricula.",
+      "Built and taught RESTful APIs using FastAPI alongside Git version control and CI/CD automation with GitHub Actions.",
     ],
   },
   {
-    title: "Front-End Web Developer",
-    company: "Freelance & Independent Projects",
-    date: "2022 – 2023",
+    title: "Web Developer Instructor",
+    company: "Software Square Academy",
+    location: "Instruction & Engineering",
+    date: "Aug 2019 – Mar 2023",
     icon: Code2,
     accent: "text-indigo-600",
     glow: "border-indigo-200",
-    tags: ["React", "Next.js", "TypeScript", "Tailwind CSS", "REST APIs"],
+    tags: ["React", "Next.js", "TypeScript", "Tailwind CSS", "REST APIs", "Core Web Vitals"],
     points: [
-      "Engineered responsive, high-performance web applications using React, Next.js, and modern Tailwind CSS.",
-      "Developed reusable UI component libraries and integrated RESTful APIs for real-time data workflows.",
-      "Optimized client-side rendering, Core Web Vitals, and asset delivery for fast load times and accessibility.",
-      "Translated Figma designs and product wireframes into clean, production-ready interfaces.",
+      "Engineered responsive web interfaces using React, Next.js, TypeScript, and Tailwind CSS.",
+      "Integrated RESTful APIs and optimized rendering performance and Core Web Vitals.",
     ],
   },
 ];
@@ -108,6 +106,7 @@ export default function Experience() {
                         </h3>
                         <p className={`text-sm font-semibold ${exp.accent}`}>
                           {exp.company}
+                          <span className="text-slate-400 font-normal"> · {exp.location}</span>
                         </p>
                       </div>
                     </div>

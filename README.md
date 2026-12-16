@@ -30,11 +30,12 @@ I'm an **AI/ML Engineer** specializing in agentic architectures (LangGraph, MCP)
 ## Portfolio Highlights
 
 - **Interactive 3D Neural Latent Core**: Powered by `@react-three/fiber`, Three.js, and `@react-three/drei` with OrbitControls, cursor magnetic tilt, click-to-pulse shockwaves, and live mode switching (`Latent Space`, `Hybrid RAG`, `Agent Graph`).
-- **Command Palette (`⌘K` / `Ctrl+K`)**: Instant navigation across flagship AI/ML projects, skills, experience, and resume download.
+- **Command Palette (`⌘K` / `Ctrl+K`)**: Instant navigation across flagship AI/ML projects, skills, experience, credentials, and resume download.
 - **Interactive Engineering Blueprint**: Tabbed deep dive into Agentic & MCP workflows, Hybrid RAG ablations, and Guardrails & Edge ML.
 - **Ranked Flagship AI/ML Projects**: Filterable project showcase ordered by AI/ML Engineer alignment, complete with benchmark metrics and a deep-dive architecture modal.
-- **2027 AI/ML Tech Stack Matrix**: Domain-filterable skill stack covering Agentic AI, Hybrid RAG, Guardrails & Eval, Deep Learning & Edge, and MLOps & Full-Stack AI.
-- **Production Contact Form**: Next.js App Router API route powered by Resend with direct email copy.
+- **AI/ML Tech Stack Matrix**: Core languages bar plus domain-filterable skill stack covering Agentic AI & QLoRA, Hybrid RAG, Guardrails & Eval, ML/Edge & Vision (ExecuTorch, ONNX, OpenCV), and Backend/Cloud/MLOps.
+- **Experience & Credentials**: Resume-aligned career timeline plus dedicated Education (M.Sc. CS, B.Voc.), IJARPR Publications, and Certifications (Anthropic, Google Cloud, Digicrome, NareeshIT) section.
+- **Production Contact Form**: Next.js App Router API route powered by Resend with direct email copy, phone, and location availability.
 
 ---
 
@@ -64,6 +65,8 @@ Set `RESEND_API_KEY` in `.env.local` for the `/api/contact` route, then run `npm
 
 - **Name**: Aniket Tayade
 - **Role**: AI/ML Engineer
+- **Location**: Pune, India (Remote / Relocation)
+- **Phone**: +91-8408893028
 - **Email**: [tayadeanni@gmail.com](mailto:tayadeanni@gmail.com)
 - **LinkedIn**: [in/aniket-g-tayade](https://in.linkedin.com/in/aniket-g-tayade)
 - **GitHub**: [github.com/tayade-aniket](https://github.com/tayade-aniket)

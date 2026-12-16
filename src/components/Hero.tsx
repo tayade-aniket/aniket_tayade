@@ -25,7 +25,7 @@ const highlights = [
   { value: "0.9616", label: "Skill F1 Benchmark", accent: "text-sky-600" },
   { value: "0.9503", label: "Hybrid RAG MRR@10", accent: "text-emerald-600" },
   { value: "<500ms", label: "NLI Guardrail Overhead", accent: "text-indigo-600" },
-  { value: "400+", label: "Students Mentored", accent: "text-violet-600" },
+  { value: "-40%", label: "ETL Pipeline Latency", accent: "text-violet-600" },
 ];
 
 export default function Hero() {
@@ -57,7 +57,7 @@ export default function Hero() {
             </span>
             <span className="text-slate-300">·</span>
             <span className="text-[11px] text-slate-600 font-medium">
-              Available for Impactful AI Roles
+              Pune, India · Remote / Relocation
             </span>
           </motion.div>
 
