@@ -2,9 +2,9 @@
 
 # Aniket Tayade | Portfolio
 
-### **AI/ML Engineer**
+### **Gen AI Engineer**
 
-Building production-grade agentic workflows, evaluation-driven hybrid RAG platforms, LLM safety guardrails, and privacy-first ML systems.
+Junior Data Scientist with 1 year of industrial experience specializing in Machine Learning and Computer Vision. Built 5 AI/ML applications spanning LLMs, agentic systems, guardrails, and federated learning.
 
 [![Next.js](https://img.shields.io/badge/Next.js-16.2-black?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19.2-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
@@ -15,7 +15,7 @@ Building production-grade agentic workflows, evaluation-driven hybrid RAG platfo
 
 <br />
 
-[GitHub](https://github.com/tayade-aniket) • [Resume](/Aniket_Tayade_AI_ML_Engineer_Resume.pdf) • [LinkedIn](https://in.linkedin.com/in/aniket-g-tayade) • [Kaggle](https://www.kaggle.com/annitayade) • [Email](mailto:tayadeanni@gmail.com)
+[GitHub](https://github.com/tayade-aniket) • [Resume](/Gen%20AI%20Engineer%20Resume.txt) • [LinkedIn](https://linkedin.com/in/aniket-g-tayade) • [Kaggle](https://www.kaggle.com/annitayade) • [Email](mailto:tayadeanni@gmail.com)
 
 </div>
 
@@ -23,7 +23,7 @@ Building production-grade agentic workflows, evaluation-driven hybrid RAG platfo
 
 ## Executive Summary
 
-I'm an **AI/ML Engineer** specializing in agentic architectures (LangGraph, MCP), evaluation-driven Hybrid RAG (BM25 + pgvector + Cross-Encoder reranking), real-time NLI guardrails (DeBERTa-v3), and federated/on-device personalization.
+I'm a **Junior Data Scientist & Gen AI Engineer** with a year's industrial experience specializing in Machine Learning and Computer Vision, having developed 5 AI/ML applications spanning LLMs, agentic systems (LangGraph, MCP), evaluation-driven Hybrid RAG (BM25Okapi + pgvector + Cross-Encoder re-ranking), real-time NLI guardrails (DeBERTa-v3), and federated learning (FedAvg, FedProx, ExecuTorch LoRA).
 
 ---
 
@@ -31,22 +31,22 @@ I'm an **AI/ML Engineer** specializing in agentic architectures (LangGraph, MCP)
 
 - **Interactive 3D Neural Latent Core**: Powered by `@react-three/fiber`, Three.js, and `@react-three/drei` with OrbitControls, cursor magnetic tilt, click-to-pulse shockwaves, and live mode switching (`Latent Space`, `Hybrid RAG`, `Agent Graph`).
 - **Command Palette (`⌘K` / `Ctrl+K`)**: Instant navigation across flagship AI/ML projects, skills, experience, credentials, and resume download.
-- **Interactive Engineering Blueprint**: Tabbed deep dive into Agentic & MCP workflows, Hybrid RAG ablations, and Guardrails & Edge ML.
-- **Ranked Flagship AI/ML Projects**: Filterable project showcase ordered by AI/ML Engineer alignment, complete with benchmark metrics and a deep-dive architecture modal.
-- **AI/ML Tech Stack Matrix**: Core languages bar plus domain-filterable skill stack covering Agentic AI & QLoRA, Hybrid RAG, Guardrails & Eval, ML/Edge & Vision (ExecuTorch, ONNX, OpenCV), and Backend/Cloud/MLOps.
+- **Interactive Engineering Blueprint**: Tabbed deep dive into Agentic & MCP workflows, Hybrid RAG ablations, and Guardrails & FedML.
+- **6 Interactive AI & ML Projects**: Searchable, skill-filterable project showcase with Grid/List views, custom generated artwork, and a tabbed architecture modal featuring pipeline flows and keyboard navigation.
+- **Gen AI & ML Tech Stack Matrix**: Core languages bar plus domain-filterable skill stack covering LLMs & NLP, Retrieval & Vector Search, Guardrails & Evaluation, ML/Deep Learning & CV, and Deployment & MLOps.
 - **Experience & Credentials**: Resume-aligned career timeline plus dedicated Education (M.Sc. CS, B.Voc.), IJARPR Publications, and Certifications (Anthropic, Google Cloud, Digicrome, NareeshIT) section.
 - **Production Contact Form**: Next.js App Router API route powered by Resend with direct email copy, phone, and location availability.
 
 ---
 
-## Featured Projects (Ranked by AI/ML Alignment)
+## Featured Projects
 
-1. **[HireMatch AI — Agentic Resume-to-Job Matching & Recruitment Intelligence Platform](https://github.com/tayade-aniket/hire-match-ai)**
-2. **[DocuMind AI — Evaluation-Driven Document Intelligence & Hybrid RAG Platform](https://github.com/tayadeaniket/docu_mind_ai)**
-3. **[Enterprise RAG & AI Knowledge Assistant](https://github.com/tayade-aniket/enterprise-rag-assistant)**
-4. **[Corporate Document Hallucination & Compliance Guardrail System](https://github.com/tayade-aniket/llm-hallucination-guardrail)**
-5. **[Niva — Privacy-First AI Document Workspace & Federated Personalization Research](https://github.com/tayade-aniket/niva-ai)**
-6. **[Invoice Review — Automated Multilingual Document Extraction & Finance Compliance System](https://github.com/tayade-aniket/invoice-review)**
+1. **Customer Support Intelligence System** — RAG-powered ticket classification, semantic KB retrieval (`pgvector`), and cited support responses.
+2. **Customer Feedback Intelligence** — Hybrid NLP + LLM sentiment analysis, topic discovery, and structured review summarization.
+3. **Customer Churn Prediction & Retention System** — `XGBoost` & `Logistic Regression` churn risk modeling with `SHAP` explainability.
+4. **Build Your Own GPT – LLM Fine-Tuning & Chat Application** — Open-source Transformer exploration with `LoRA` / `QLoRA` instruction tuning and interactive chat.
+5. **Intelligent Document Processing & Extraction System** — `Mistral OCR` / `Tesseract OCR` + `Pydantic` structured JSON extraction with confidence scoring and human review.
+6. **AI Codebase Assistant – Repository Understanding & Q&A** — `AST` chunking, `FAISS` code embeddings, and file-cited repository Q&A.
 
 ---
 
@@ -64,10 +64,10 @@ Set `RESEND_API_KEY` in `.env.local` for the `/api/contact` route, then run `npm
 ## Contact
 
 - **Name**: Aniket Tayade
-- **Role**: AI/ML Engineer
-- **Location**: Pune, India (Remote / Relocation)
+- **Role**: Gen AI Engineer (Junior Data Scientist)
+- **Location**: Pune, India (Open to Relocate)
 - **Phone**: +91-8408893028
 - **Email**: [tayadeanni@gmail.com](mailto:tayadeanni@gmail.com)
-- **LinkedIn**: [in/aniket-g-tayade](https://in.linkedin.com/in/aniket-g-tayade)
+- **LinkedIn**: [linkedin.com/in/aniket-g-tayade](https://linkedin.com/in/aniket-g-tayade)
 - **GitHub**: [github.com/tayade-aniket](https://github.com/tayade-aniket)
 - **Kaggle**: [kaggle.com/annitayade](https://www.kaggle.com/annitayade)

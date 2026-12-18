@@ -22,10 +22,10 @@ const NeuralCore3D = dynamic(
 );
 
 const highlights = [
-  { value: "0.9616", label: "Skill F1 Benchmark", accent: "text-sky-600" },
+  { value: "100%", label: "Eval Success (110 Cases)", accent: "text-sky-600" },
   { value: "0.9503", label: "Hybrid RAG MRR@10", accent: "text-emerald-600" },
-  { value: "<500ms", label: "NLI Guardrail Overhead", accent: "text-indigo-600" },
-  { value: "-40%", label: "ETL Pipeline Latency", accent: "text-violet-600" },
+  { value: "<500ms", label: "NLI Guardrail Latency", accent: "text-indigo-600" },
+  { value: "40%", label: "Faster SQL & ETL", accent: "text-violet-600" },
 ];
 
 export default function Hero() {
@@ -53,11 +53,11 @@ export default function Hero() {
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
             </span>
             <span className="text-xs font-mono tracking-widest uppercase text-sky-700 font-semibold">
-              AI/ML Engineer
+              Gen AI Engineer
             </span>
             <span className="text-slate-300">·</span>
             <span className="text-[11px] text-slate-600 font-medium">
-              Pune, India · Remote / Relocation
+              Pune, India · Open to Relocate
             </span>
           </motion.div>
 
@@ -71,7 +71,7 @@ export default function Hero() {
             Hi, I&apos;m{" "}
             <span className="text-gradient-neural">Aniket Tayade</span>.
             <span className="block mt-2 text-2xl sm:text-3xl xl:text-4xl font-bold text-slate-700">
-              Engineering Agentic AI, Hybrid RAG &amp; Evaluated ML Systems.
+              Building Agentic AI, Hybrid RAG, Guardrails &amp; Federated ML.
             </span>
           </motion.h1>
 
@@ -82,11 +82,13 @@ export default function Hero() {
             transition={{ duration: 0.65, delay: 0.18 }}
             className="text-base sm:text-lg text-slate-600 max-w-xl leading-relaxed mb-8"
           >
-            AI/ML Engineer designing production-grade multi-agent workflows
-            with <span className="text-slate-900 font-semibold">LangGraph &amp; MCP</span>,
-            evaluation-driven <span className="text-slate-900 font-semibold">Hybrid RAG</span>{" "}
-            pipelines, real-time <span className="text-slate-900 font-semibold">NLI guardrails</span>,
-            and privacy-first federated models.
+            Junior Data Scientist with 1 year of industrial experience specializing
+            in Machine Learning and Computer Vision. Built 5 AI/ML applications
+            covering <span className="text-slate-900 font-semibold">LangGraph &amp; MCP</span>{" "}
+            agentic systems, evaluation-driven{" "}
+            <span className="text-slate-900 font-semibold">Hybrid RAG</span>,
+            real-time <span className="text-slate-900 font-semibold">NLI guardrails</span>,
+            and <span className="text-slate-900 font-semibold">federated learning</span>.
           </motion.p>
 
           {/* CTAs */}
@@ -114,9 +116,9 @@ export default function Hero() {
             </a>
 
             <a
-              href="/Aniket_Tayade_AI_ML_Engineer_Resume.pdf"
+              href="/Gen%20AI%20Engineer%20Resume.txt"
               target="_blank"
-              download
+              download="Gen AI Engineer Resume.txt"
               className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl border border-slate-200 bg-slate-100/80 text-slate-700 font-medium text-sm hover:border-emerald-400 hover:text-emerald-700 hover:bg-emerald-50/70 transition-all"
             >
               <FileDown size={15} />

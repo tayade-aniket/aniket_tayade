@@ -26,8 +26,8 @@ const socials = [
   {
     icon: Briefcase,
     label: "LinkedIn",
-    sub: "in/aniket-g-tayade",
-    href: "https://in.linkedin.com/in/aniket-g-tayade",
+    sub: "linkedin.com/in/aniket-g-tayade",
+    href: "https://linkedin.com/in/aniket-g-tayade",
   },
   {
     icon: SiKaggle,
@@ -116,9 +116,9 @@ export default function Contact() {
           </h2>
 
           <p className="text-slate-600 text-base leading-relaxed">
-            Looking for an <span className="text-slate-900 font-semibold">AI/ML Engineer</span>{" "}
-            to build agentic workflows, hybrid RAG architectures, or production LLM
-            guardrails? Send a note or connect directly.
+            Looking for a <span className="text-slate-900 font-semibold">Gen AI Engineer</span>{" "}
+            or Junior Data Scientist with hands-on experience in agentic systems, hybrid RAG,
+            guardrails, and federated ML? Send a note or connect directly.
           </p>
         </motion.div>
 
@@ -205,7 +205,7 @@ export default function Contact() {
                     onChange={handleChange}
                     required
                     rows={5}
-                    placeholder="Tell me about the AI/ML role, architecture, or project..."
+                    placeholder="Tell me about the Gen AI / ML role, architecture, or project..."
                     className="bg-slate-50/80 border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/15 transition resize-none"
                   />
                 </div>
@@ -275,7 +275,7 @@ export default function Contact() {
                   Location &amp; Availability
                 </p>
                 <p className="text-xs font-semibold text-slate-800">
-                  Pune, India · Open to Remote &amp; Relocation
+                  Pune, India · Open to Relocate
                 </p>
               </div>
             </div>

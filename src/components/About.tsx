@@ -11,14 +11,14 @@ const blueprints = [
     icon: Workflow,
     accent: "text-sky-600",
     border: "border-sky-200",
-    badge: "LangGraph · MCP · Deterministic Scoring",
-    headline: "Stateful Multi-Node Orchestration with Zero Hallucinated Claims",
+    badge: "LangGraph · MCP · Cross-Encoder",
+    headline: "13-Node Agentic Orchestration with Zero False Assertions",
     summary:
-      "I design deterministic-first agent graphs where specialized nodes handle parsing, semantic retrieval, weighted scoring, and constrained generation—backed by standalone MCP tool servers and automated pass/fail regression suites.",
+      "End-to-end agentic systems built with a 13-node LangGraph workflow and a dedicated MCP system to analyze job applicant CVs—identifying skill shortfalls and automatically re-drafting them without introducing new information, matched via pgvector (HNSW) and cross-encoder (ms-marco-MiniLM-L-6-v2).",
     metrics: [
       { k: "Graph Topology", v: "13-Node LangGraph + MCP" },
-      { k: "Eval Benchmark", v: "100% Pass · 110 Cases" },
-      { k: "Extraction F1", v: "0.9616 · Zero Unsupported Claims" },
+      { k: "Eval Success", v: "100% · 110 Test Cases" },
+      { k: "Factual Integrity", v: "Zero False Assertions" },
     ],
   },
   {
@@ -27,28 +27,28 @@ const blueprints = [
     icon: Layers,
     accent: "text-emerald-600",
     border: "border-emerald-200",
-    badge: "BM25 + pgvector HNSW · RRF · Cross-Encoder",
-    headline: "Ablation-Tested Retrieval That Proves Every Gain with Metrics",
+    badge: "BM25Okapi + pgvector · RRF · Cross-Encoder",
+    headline: "Ablation-Tested Retrieval with Verified Source Citations",
     summary:
-      "Rather than shipping naive top-k vector lookup, I combine lexical BM25Okapi and dense BGE/MiniLM embeddings in pgvector, fuse rankings via Reciprocal Rank Fusion (k=60), rerank with Cross-Encoders, and stream verified inline citations.",
+      "Hybrid RAG pipelines combining BM25Okapi lexical search, BAAI/bge-small-en-v1.5 dense embeddings in pgvector, Reciprocal Rank Fusion (k=60), and cross-encoder reranking. Responses stream over Server-Sent Events (SSE) with on-the-fly source verification, prompt injection defences, and ablation studies.",
     metrics: [
       { k: "Ranking Quality", v: "0.9503 MRR@10 (+21.7% Lift)" },
-      { k: "Faithfulness", v: "0.9042 Verified Citations" },
-      { k: "Abstention", v: "95%–100% Refusal Accuracy" },
+      { k: "Faithfulness", v: "0.9042 (120-Query Ablation)" },
+      { k: "Refusal Accuracy", v: "95%–100% Unanswerable" },
     ],
   },
   {
     id: "safety",
-    tab: "03. Guardrails & Edge ML",
+    tab: "03. Guardrails & FedML",
     icon: ShieldCheck,
     accent: "text-indigo-600",
     border: "border-indigo-200",
-    badge: "DeBERTa-v3 NLI · RBAC · FedAvg / ExecuTorch",
-    headline: "Sub-500ms Compliance Guardrails & Privacy-Preserving Intelligence",
+    badge: "DeBERTa-v3 NLI · RBAC · FedAvg / FedProx",
+    headline: "Sub-500ms Guardrails & Privacy-First Federated ML",
     summary:
-      "Production AI demands strict trust boundaries. I implement XML-bounded prompt-injection defenses, SQL row-level RBAC isolation, DeBERTa-v3 NLI claim verification for GDPR/MNPI compliance, and federated/on-device LoRA personalization.",
+      "Real-time guardrails that remove sensitive personal and corporate information pre-generation, verify individual statements against ChromaDB (HNSW) using DeBERTa-v3 NLI, and support GDPR/MNPI auditing—paired with multi-tenant SQL RBAC, XML-constrained prompt injection defence, and FedAvg/FedProx + ExecuTorch LoRA.",
     metrics: [
-      { k: "Guardrail Latency", v: "<500ms Pre & Post Verification" },
+      { k: "Guardrail Latency", v: "<500ms Real-Time Check" },
       { k: "Privacy Stack", v: "FedAvg / FedProx + ExecuTorch" },
       { k: "Observability", v: "MLflow · Prometheus · Grafana" },
     ],
@@ -73,7 +73,7 @@ export default function About() {
         >
           <div className="inline-flex items-center gap-2 text-xs font-mono tracking-[0.25em] uppercase text-sky-600 font-semibold mb-3">
             <Cpu size={14} />
-            <span>About Me · AI/ML Engineer</span>
+            <span>About Me · Gen AI Engineer</span>
           </div>
           <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900">
             Building AI Systems That{" "}
@@ -91,33 +91,32 @@ export default function About() {
             className="lg:col-span-6 space-y-5"
           >
             <p className="text-slate-700 text-base sm:text-lg leading-relaxed">
-              I&apos;m an <span className="text-slate-900 font-semibold">AI/ML Engineer</span>{" "}
-              who turns ambiguous problems and messy datasets into measurable,
-              production-ready intelligence. Starting from front-end web instruction
-              and teaching Python &amp; FastAPI backend engineering, to shipping
-              scalable ETL pipelines and PyTorch computer vision models in industry,
-              my focus today is squarely on{" "}
+              I&apos;m a <span className="text-slate-900 font-semibold">Junior Data Scientist &amp; Gen AI Engineer</span>{" "}
+              with a year&apos;s industrial experience specializing in Machine Learning and
+              Computer Vision. Starting from teaching web development (React, Next.js,
+              TypeScript) and tutoring Python &amp; FastAPI backend services, to building
+              ETL processes and PyTorch computer vision models in industry, I have
+              developed 5 AI/ML applications spanning{" "}
               <span className="text-sky-700 font-semibold">
-                agentic workflows, evaluation-driven RAG, and trustworthy LLM systems
+                LLMs, agentic systems, guardrails, and federated learning
               </span>.
             </p>
 
             <p className="text-slate-600 text-base leading-relaxed">
-              Currently pursuing an{" "}
+              Currently studying for an{" "}
               <span className="text-slate-800 font-medium">M.Sc. in Computer Science</span>{" "}
-              (9.07 CGPA) alongside publishing peer-reviewed research in IJARPR,
-              I don&apos;t believe in demo-only AI wrappers. Every system I build is
-              instrumented from day one—benchmarking retrieval ablations with MRR@10
-              and Recall@5, verifying factual entailment with NLI models, enforcing
-              strict prompt-injection and RBAC guardrails, and tracking experiments in
-              MLflow and Prometheus.
+              (9.07/10 CGPA) alongside publishing peer-reviewed research in IJARPR,
+              I focus on evaluated, auditable AI systems—conducting retrieval ablation
+              studies with MRR@10 and Recall@5, verifying factual statements with
+              DeBERTa-v3 NLI, enforcing prompt injection defences and per-row SQL RBAC,
+              and tracking experiments in MLflow, Prometheus, and Grafana.
             </p>
 
             <p className="text-slate-600 text-base leading-relaxed">
-              Outside of shipping architectures, I enjoy exploring on-device training
-              with ExecuTorch, federated personalization research, and turning late-night
-              hypotheses into reproducible benchmarks—and occasionally into yet another
-              directory named{" "}
+              Outside of building RAG and agentic pipelines, I explore federated
+              learning (FedAvg, FedProx), QLoRA/PEFT, and on-device personalization
+              with ExecuTorch—turning hypotheses into reproducible benchmarks,
+              and occasionally into yet another directory named{" "}
               <code className="px-2 py-0.5 rounded-md bg-sky-50 border border-sky-200 text-sky-700 font-mono text-sm">
                 eval_ablation_v4
               </code>.
@@ -125,9 +124,9 @@ export default function About() {
 
             <div className="pt-3 flex flex-wrap items-center gap-4">
               <a
-                href="/Aniket_Tayade_AI_ML_Engineer_Resume.pdf"
+                href="/Gen%20AI%20Engineer%20Resume.txt"
                 target="_blank"
-                download
+                download="Gen AI Engineer Resume.txt"
                 className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-sky-600 to-indigo-600 text-white font-bold text-sm hover:brightness-110 transition-all shadow-[0_10px_25px_-6px_rgba(2,132,199,0.4)]"
               >
                 <FileDown size={17} />
@@ -156,7 +155,7 @@ export default function About() {
                 Engineering Blueprint
               </span>
               <span className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold">
-                AI/ML Production Stack
+                Gen AI &amp; ML Stack
               </span>
             </div>
 

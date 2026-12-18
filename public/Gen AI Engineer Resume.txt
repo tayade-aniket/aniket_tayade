@@ -1,0 +1,58 @@
+Aniket Tayade
++91-8408893028 – tayadeanni@gmail.com – https://linkedin.com/in/aniket-g-tayade – https://github.com/tayade-aniket
+Pune, India. Open to move.
+
+SUMMARY
+A junior Data Scientist with a year’s industrial experience specialising in Machine Learning and Computer Vision. Developed 5 AI/ML applications including LLMs, agentic systems, ‘guard rails’, and for federated learning.
+
+SKILLS
+Python, SQL, Typescript, JavaScript, Bash
+Machine Learning/Deep Learning – PyTorch, Scikit-Learn, HuggingFace, XGBoost. Computer vision (YOLO, OpenCV). Federated learning (FedAvg, FedProx). QLoRA/PEFT.
+LLMs/NLP – LangGraph, LangChain, Model Context Protocol, AWS Bedrock (Claude 3, Titan), Retrieval Augmented Generation (RAG), SentenceTransformers. Prompt injection defence.
+Retrieval – pgvector, ChromaDB. Hybrid search (BM25 and dense). Reciprocal Rank Fusion. Cross encoder re-ranking.
+Deployment/MLOps – FastAPI, Docker, MLflow, Prometheus, Grafana. AWS (CDK, Lambda, S3, SQS). CI/CD. Git. Pytest. PostgreSQL.
+
+PROJECTS
+HireMatch AI – Agentic Recruitment Intelligence (Python, FastAPI, LangGraph, MCP, pgvector, MLflow, Next.js 15) [Github] [Demo]
+Developed an end-to-end agentic system comprising a 13 node LangGraph and a dedicated MCP system to analyse job applicant CVs – identifying skill shortfalls and automatically re-drafting them – without introducing any new information.
+Employed pgvector (with HNSW index) and cross encoder (ms-marco-MiniLM-L-6-v2) to match applicants to suitable roles. Achieved 100% success rate (on 110 test cases) – and zero false information assertions. (Confirm whether 110 test cases were self-authored).
+
+DocuMind AI – Hybrid RAG with evaluation (Python, FastAPI, BM25, BGE, RRF, pgvector, Prometheus, React) [Github]
+Constructed a hybrid RAG system using BM25Okapi, BAAI/bge-small-en-v1.5 (pgvector), RRF (k=60) and cross encoder for re-ranking. Answers are streamed to users (over Server Sent Events) along with on-the-fly verification of source information. Conducted 8 ablation studies (on 120 queries) and introduced prompt injection defences. Achieved MRR@10 = 0.9503. Faithfulness = 0.9042. Refused 95% of queries for which there was no answer.
+
+Enterprise RAG & AI Knowledge Assistant (FastAPI, Next.js 15, pgvector, AWS Bedrock, CDK, Lambda, S3, SQS) [Github]
+Developed a secure, multi-tenant AI assistant (deployed on AWS – using Bedrock’s Claude 3 and Titan LLMs) with per-row SQL based role based access control (RBAC). Also implemented XML constrained prompt injection defences and automatic source verification. Exceeded a pure dense vector baseline by +21.7% (MRR@10) and +16.6% (Recall@5). Achieved perfect precision for source verifcation and 100% accuracy for refusing to answer queries where no answer existed. (Add number of evaluation examples).
+
+Corporate Hallucination & Guardrails (Python, FastAPI, DeBERTa-v3, ChromaDB) [Github]
+Designed and implemented a low-latency (<500ms) real-time guard rail solution. Pre-generation, it removes sensitive personal and corporate information, divides generated answers into individual statements and verifies each statement against a database (ChromaDB – HNSW index) using DeBERTa-v3 for Natural Language Inference (NLI). Answers are organised into different risk categories. Streamlit provides logging functionality to support internal auditing for compliance with regulations such as GDPR and for reviewing material non-public information (MNPI).
+
+Niva – Privacy First AI & Federated ML (Python, FedAvg, FedProx, ExecuTorch LoRA, Next.js 16, PostgreSQL) [Github]
+Developed a private, self-contained RAG environment. This allows controlled access (only with user permission) to 9 different LLM services. Real-time source information sanitisation is also provided.
+Produced a FedAvg and FedProx (along with ExecuTorch for Android) evaluation framework (with quality assurance checks) – which aborts execution if pre-defined quality criteria are not satisfied. (Add details of quality check criteria and/or outcomes)
+
+EXPERIENCE
+Junior Data Scientist Intern – NextHike IT Solutions – Remote – Jan 2025 to Jan 2026
+Trained and tested supervised machine learning and PyTorch computer vision models (for object detection and image segmentation). Revised data preparation processes. (Add details of models and data sets – and metrics such as mAP and IoU)
+Designed and implemented ETL processes. Optimised SQL queries to reduce processing times – achieving a 40% improvement. (Add details of how baseline was measured)
+Used MLflow to log Data Science experiments. Deployed processes using Docker to enable re-execution. Produced both Python and PowerBI dashboards – boosting efficiency of presenting information to business stakeholders by 35%. (Confirm what was measured to determine efficiency improvement)
+
+Python Tutor – Vision Computer Academy – Pune, India – Apr 2023 to Jan 2025
+Taught Python, SQL and OOP. Guided students to create FastAPI RESTful web services. Introduced Git and GitHub Actions (CI/CD). (Add number of students tutored)
+
+Web Developer Tutor – Software Square Academy – Aug 2019 to Mar 2023
+Created dynamic websites (using React, Next.js, Typescript and TailwindCSS) and integrated these with RESTful web services. Enhanced website performance and improved Core Web Vital metrics. (Confirm whether you actually created or just taught – ADD metrics such as page load speeds and/or scores)
+
+EDUCATION
+M.Sc. Computer Science (currently studying) – MAEER’s MIT Arts, Commerce and Science College – Pune, India – Jul 2025 to May 2027 – CGPA: 9.07/10
+B.Voc. Software Development – Sant Gadge Baba Amravati University – Amravati, India – Jun 2016 to May 2019 – CGPA: 7.60/10
+
+PUBLICATIONS
+Privacy-Preserving On-Device LLM Personalisation via Federated QLoRA (Quantised Low-Rank Adaptation) – IJARPR – 2026
+Artificial Intelligence for Fraud Detection and Market Manipulation – IJARPR – Nov 2025
+CERTIFICATES
+
+Model Context Protocols – Advanced – Anthropic
+AI Fluency – Framework & Fundamentals – Anthropic
+Generative AI Studio – Google Cloud
+Post Graduate Programme – Data Science & AI – Digicrome Academy
+UI Full Stack Web Development – React – NareeshIT

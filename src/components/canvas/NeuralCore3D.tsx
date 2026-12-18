@@ -416,8 +416,8 @@ function NeuralScene({
 }
 
 const MODE_LABELS: { id: CoreMode; label: string; metric: string }[] = [
-  { id: "latent", label: "Latent Space", metric: "HNSW 384-d" },
-  { id: "rag", label: "Hybrid RAG", metric: "MRR@10 · 0.950" },
+  { id: "latent", label: "Latent Space", metric: "HNSW · pgvector" },
+  { id: "rag", label: "Hybrid RAG", metric: "MRR@10 · 0.9503" },
   { id: "agents", label: "Agent Graph", metric: "13-Node MCP" },
 ];
 

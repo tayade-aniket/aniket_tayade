@@ -26,10 +26,11 @@ const education = [
 
 const publications = [
   {
-    title: "Privacy-Preserving On-Device LLM Personalization via Federated QLoRA",
+    title:
+      "Privacy-Preserving On-Device LLM Personalisation via Federated QLoRA (Quantised Low-Rank Adaptation)",
     venue: "IJARPR",
     date: "2026",
-    focus: "Federated Learning · QLoRA · On-Device Personalization",
+    focus: "Federated Learning · QLoRA · On-Device Personalisation",
     accent: "text-emerald-600",
     badgeClass: "bg-emerald-50 text-emerald-700 border-emerald-200",
   },
@@ -45,14 +46,14 @@ const publications = [
 
 const certifications = [
   {
-    name: "Model Context Protocols: Advanced Topics",
+    name: "Model Context Protocols – Advanced",
     issuer: "Anthropic",
     tag: "MCP · Agentic AI",
   },
   {
-    name: "AI Fluency: Framework & Foundations",
+    name: "AI Fluency – Framework & Fundamentals",
     issuer: "Anthropic",
-    tag: "AI Foundations",
+    tag: "AI Fundamentals",
   },
   {
     name: "Generative AI Studio",
@@ -60,12 +61,12 @@ const certifications = [
     tag: "GenAI · Cloud",
   },
   {
-    name: "Post Graduate Program in Data Science & AI",
+    name: "Post Graduate Programme – Data Science & AI",
     issuer: "Digicrome Academy",
     tag: "Data Science & AI",
   },
   {
-    name: "UI Full Stack Web Development with React",
+    name: "UI Full Stack Web Development – React",
     issuer: "NareeshIT",
     tag: "React · Full Stack",
   },

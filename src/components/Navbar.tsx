@@ -15,16 +15,16 @@ const navItems = [
 ];
 
 const quickCommands = [
-  { label: "Jump to HireMatch AI (LangGraph + MCP)", href: "#projects", tag: "Project #1" },
-  { label: "Jump to DocuMind AI (Hybrid RAG)", href: "#projects", tag: "Project #2" },
-  { label: "Jump to Enterprise RAG (AWS Bedrock)", href: "#projects", tag: "Project #3" },
-  { label: "Jump to AI Hallucination Guardrails", href: "#projects", tag: "Project #4" },
-  { label: "Jump to Niva (Federated Learning)", href: "#projects", tag: "Project #5" },
-  { label: "Jump to Invoice Review (Azure OCR)", href: "#projects", tag: "Project #6" },
-  { label: "Explore AI/ML Engineering Tech Stack", href: "#skills", tag: "Skills" },
+  { label: "Jump to Customer Support Intelligence System", href: "#projects", tag: "Project #1" },
+  { label: "Jump to Customer Feedback Intelligence", href: "#projects", tag: "Project #2" },
+  { label: "Jump to Customer Churn Prediction & Retention", href: "#projects", tag: "Project #3" },
+  { label: "Jump to Build Your Own GPT (LoRA / QLoRA)", href: "#projects", tag: "Project #4" },
+  { label: "Jump to Intelligent Document Processing (OCR)", href: "#projects", tag: "Project #5" },
+  { label: "Jump to AI Codebase Assistant (RAG + AST)", href: "#projects", tag: "Project #6" },
+  { label: "Explore Gen AI & ML Tech Stack", href: "#skills", tag: "Skills" },
   { label: "View Career Timeline", href: "#work", tag: "Experience" },
   { label: "Education, IJARPR Publications & Certs", href: "#credentials", tag: "Credentials" },
-  { label: "Download Resume (PDF)", href: "/Aniket_Tayade_AI_ML_Engineer_Resume.pdf", tag: "PDF", external: true },
+  { label: "Download Resume (TXT)", href: "/Gen%20AI%20Engineer%20Resume.txt", tag: "TXT", external: true },
   { label: "Send a Message", href: "#contact", tag: "Contact" },
 ];
 
@@ -150,9 +150,9 @@ export default function Navbar() {
             </button>
 
             <a
-              href="/Aniket_Tayade_AI_ML_Engineer_Resume.pdf"
+              href="/Gen%20AI%20Engineer%20Resume.txt"
               target="_blank"
-              download
+              download="Gen AI Engineer Resume.txt"
               className="hidden md:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-sky-600 to-indigo-600 text-white font-bold text-xs tracking-wide hover:brightness-110 transition-all shadow-[0_8px_20px_-6px_rgba(2,132,199,0.4)]"
             >
               <FileDown size={14} /> Resume
@@ -204,9 +204,9 @@ export default function Navbar() {
                 })}
                 <li className="pt-2">
                   <a
-                    href="/Aniket_Tayade_AI_ML_Engineer_Resume.pdf"
+                    href="/Gen%20AI%20Engineer%20Resume.txt"
                     target="_blank"
-                    download
+                    download="Gen AI Engineer Resume.txt"
                     className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-sky-50 border border-sky-200 text-sky-700 text-sm font-semibold"
                   >
                     <FileDown size={15} /> Download Resume
@@ -259,7 +259,7 @@ export default function Navbar() {
                     key={cmd.label}
                     href={cmd.href}
                     target={cmd.external ? "_blank" : undefined}
-                    download={cmd.external ? true : undefined}
+                    download={cmd.external ? "Gen AI Engineer Resume.txt" : undefined}
                     onClick={() => setPaletteOpen(false)}
                     className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl hover:bg-sky-50 text-sm text-slate-700 hover:text-sky-700 transition-colors group"
                   >
@@ -282,7 +282,7 @@ export default function Navbar() {
                 <span className="flex items-center gap-1.5">
                   <Mail size={12} className="text-sky-600" /> tayadeanni@gmail.com
                 </span>
-                <span className="font-mono">AI/ML Engineer Portfolio</span>
+                <span className="font-mono">Gen AI Engineer Portfolio</span>
               </div>
             </motion.div>
           </motion.div>

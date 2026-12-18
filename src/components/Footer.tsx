@@ -21,7 +21,7 @@ export default function Footer() {
             Aniket <span className="text-sky-600">Tayade</span>
           </span>
           <span className="text-xs font-mono text-slate-500 hidden sm:inline">
-            · AI/ML Engineer
+            · Gen AI Engineer
           </span>
         </div>
 

@@ -14,9 +14,14 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Aniket Tayade | AI/ML Engineer",
+  title: "Aniket Tayade | Gen AI Engineer",
   description:
-    "Portfolio of Aniket Tayade — AI/ML Engineer in Pune, India specializing in LangGraph & MCP agentic workflows, evaluation-driven Hybrid RAG, DeBERTa-v3 NLI guardrails, and federated QLoRA personalization.",
+    "Portfolio of Aniket Tayade — Junior Data Scientist & Gen AI Engineer in Pune, India with 1 year of industrial experience specializing in Machine Learning, Computer Vision, LangGraph & MCP agentic systems, evaluation-driven Hybrid RAG, DeBERTa-v3 NLI guardrails, and federated learning.",
+  icons: {
+    icon: [{ url: "/wolf.png", type: "image/png" }],
+    shortcut: "/wolf.png",
+    apple: "/wolf.png",
+  },
 };
 
 export default function RootLayout({
